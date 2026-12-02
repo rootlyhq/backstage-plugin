@@ -1,5 +1,10 @@
 # @rootly/backstage-plugin
 
+## 2.0.0
+
+- Require React 18 and align with the Backstage 1.57 frontend packages.
+- Raise the minimum Chart.js version to 4.6.1.
+
 ## 1.4.0
 
 - Add status, severity, team, service and environment filters to incidents tables, applied by the Rootly API across all pages (#47)
