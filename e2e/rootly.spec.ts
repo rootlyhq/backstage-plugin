@@ -23,13 +23,17 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/rootly");
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Enter" }).click();
-  await expect(page.getByRole("heading", { name: "Rootly" })).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("heading", { name: "Rootly", exact: true }),
+  ).toBeVisible();
 });
 
 test("loads the Rootly plugin inside its Backstage development app", async ({
   page,
 }) => {
-  await expect(page.getByRole("heading", { name: "Rootly" })).toBeVisible();
+  await expect(
+    page.getByRole("main").getByRole("heading", { name: "Rootly", exact: true }),
+  ).toBeVisible();
 
   for (const tab of [
     "Incidents",
