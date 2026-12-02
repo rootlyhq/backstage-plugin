@@ -40,6 +40,9 @@ Because of the features provided by the plugin, an API key with full access to y
 
 ### Backstage Setup
 
+Version 2 targets the Backstage 1.57 dependency line and requires React 18 and React Router 6.
+Use the 1.x release line for apps that still use React 17.
+
 Add the plugin to your frontend app:
 
 ```bash
