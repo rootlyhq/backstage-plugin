@@ -30,6 +30,14 @@ jobs:
         with:
           node-version: 24
           cache: yarn
+      - name: Verify tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package version v$version"
+            exit 1
+          fi
       - run: yarn install --immutable
       - run: yarn lint
       # The two-core hosted publish runner can starve Testing Library's async
