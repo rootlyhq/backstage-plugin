@@ -7,8 +7,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 20
     cooldown:
-      default-days: 3
-      semver-major-days: 7
+      default-days: 7
     ignore:
       # Backstage pins the frontend runtime to React 18, React Router 6 and
       # Material UI v4/v5. Majors beyond those cannot be adopted until a
@@ -54,7 +53,7 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 20
     cooldown:
-      default-days: 3
+      default-days: 7
     groups:
       github-actions:
         applies-to: version-updates
